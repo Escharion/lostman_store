@@ -1,38 +1,15 @@
-let products = JSON.parse(localStorage.getItem('yuniqma_products')) || [
-    {
-        id: 'p1',
-        name: 'Lostman Vintage Hoodie',
-        price: 85.00,
-        desc: 'Heavyweight organic cotton washed finish with minimal emblem branding.',
-        image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-        id: 'p2',
-        name: 'Urban Wanderer Jacket',
-        price: 140.00,
-        desc: 'Weather-resistant utility jacket engineered for night walks and cityscapes.',
-        image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-        id: 'p3',
-        name: 'Chronicle Graphic Tee',
-        price: 45.00,
-        desc: 'Soft breathable cotton featuring signature Mr. Lostman typographic design.',
-        image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-        id: 'p4',
-        name: 'Nomad Cargo Pants',
-        price: 95.00,
-        desc: 'Relaxed fit tapered cargo pants with deep functional multi-pockets.',
-        image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&q=80&w=600'
-    }
-];
+const demoProductIds = new Set(['p1', 'p2', 'p3', 'p4']);
+const storedProducts = JSON.parse(localStorage.getItem('yuniqma_products') || '[]');
+let products = storedProducts.filter(product => !demoProductIds.has(product.id));
+
+if (products.length !== storedProducts.length) {
+    localStorage.setItem('yuniqma_products', JSON.stringify(products));
+}
 
 let cart = [];
 let orders = JSON.parse(localStorage.getItem('yuniqma_orders')) || [];
 let tempBase64Image = '';
-const em_id = "ff3e1c2a-4b5d-4a6b-9c8e-1d2f3e4b5c6d"; // Example ID for the store
+const adminPasswordHash = 'cb49a07b749aaf54d8e18d65667b52d276c8d173551b8bd108c9d5fe231dd2ef';
 
 window.onload = function() {
     renderProducts();
@@ -98,6 +75,16 @@ function renderProducts() {
     const countEl = document.getElementById('product-count');
     if (countEl) countEl.innerText = `${products.length} items`;
     if (!grid) return;
+
+    if (products.length === 0) {
+        grid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center">
+                <p class="text-sm font-semibold text-slate-300">No products available yet.</p>
+                <p class="mt-2 text-xs text-slate-500">Please check back soon.</p>
+            </div>
+        `;
+        return;
+    }
 
     grid.innerHTML = products.map(p => `
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group hover:border-slate-700 transition flex flex-col">
@@ -303,13 +290,21 @@ function closingcardermodel() {
     document.getElementById('carder-model').classList.add('hidden');
 }
 
-function dancingcard() {
+async function dancingcard() {
     const passwordInput = document.getElementById('carder-slot').value;
-    if (passwordInput === em_id) {
+    if (!globalThis.crypto?.subtle) {
+        alert('Secure password verification is unavailable. Open the store over HTTPS or localhost.');
+        return;
+    }
+
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(passwordInput));
+    const passwordHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+
+    if (passwordHash === adminPasswordHash) {
         closingcardermodel();
         toggleAdminView();
     } else {
-        alert("carder disabled");
+        alert('Incorrect password.');
     }
 }
 
