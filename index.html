@@ -6,41 +6,42 @@
     <title>Guide Glow Collection</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
 </head>
 <body class="h-full bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
 
     <div id="app" class="min-h-full flex flex-col">
         <!-- Header -->
         <header class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <div class="flex items-center space-x-3 cursor-pointer" data-action="home" role="button" tabindex="0" aria-label="Go to storefront">
-                    <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shadow-lg">
+                    <div class="h-10 w-10 shrink-0 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shadow-lg">
                         <div class="w-1 h-5 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full"></div>
                     </div>
                     <div>
-                        <h1 class="font-extrabold tracking-wider uppercase text-lg bg-gradient-to-r from-amber-400 to-amber-200 bg-clip-text text-transparent">Guide Glow</h1>
+                        <h1 class="whitespace-nowrap font-extrabold tracking-wider uppercase text-lg bg-gradient-to-r from-amber-400 to-amber-200 bg-clip-text text-transparent">Guide Glow</h1>
                         <p class="text-xs text-slate-400 tracking-widest font-mono">Collection</p>
                     </div>
                 </div>
 
-                <div class="flex items-center space-x-3">
-                    <button data-action="open-new-products" class="relative p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition text-slate-300 hover:text-white" title="New Arrivals">
+                <div class="flex shrink-0 items-center space-x-3">
+                    <button data-action="open-new-products" aria-label="New arrivals" class="relative p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition text-slate-300 hover:text-white" title="New Arrivals">
                         <i class="fa-solid fa-bell"></i>
                         <span id="new-product-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center hidden">!</span>
                     </button>
 
-                    <button data-action="history" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition text-slate-300 hover:text-white border border-slate-700" title="Order & Trade History">
+                    <button data-action="history" aria-label="Order and trade history" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition text-slate-300 hover:text-white border border-slate-700" title="Order & Trade History">
                         <i class="fa-solid fa-clock-rotate-left"></i>
                     </button>
 
-                    <button id="cart-btn" data-action="toggle-cart" class="relative p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition text-slate-300 hover:text-white">
+                    <button id="cart-btn" data-action="toggle-cart" aria-label="Open shopping bag" class="relative p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 transition text-slate-300 hover:text-white">
                         <i class="fa-solid fa-bag-shopping"></i>
                         <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center hidden">0</span>
                     </button>
                     
-                    <button id="view-toggle-btn" data-action="admin-toggle" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold uppercase tracking-wider text-amber-400 border border-amber-500/20 transition flex items-center space-x-2">
+                    <button id="view-toggle-btn" data-action="admin-toggle" aria-label="Admin panel" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold uppercase tracking-wider text-amber-400 border border-amber-500/20 transition flex items-center space-x-2">
                         <i class="fa-solid fa-lock" id="view-icon"></i>
-                        <span id="view-text">Admin Panel</span>
+                        <span id="view-text" class="mobile-control-label">Admin Panel</span>
                     </button>
                 </div>
             </div>
@@ -51,11 +52,11 @@
         </div>
 
         <!-- Main Content Area -->
-        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main class="min-w-0 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
             
             <!-- STORE VIEW -->
             <div id="store-view" class="space-y-8">
-                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-800 p-8 sm:p-12 shadow-2xl">
+                <div class="store-hero relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-800 p-8 sm:p-12 shadow-2xl">
                     <div class="absolute -right-10 -bottom-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
                     <div class="max-w-xl relative z-10 space-y-4">
                         <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-mono uppercase tracking-widest">Collection 2026</span>
@@ -64,13 +65,12 @@
                         
                             Discover expressive, thoughtfully designed T-shirts made to bring color, character, and confidence to everyday style.
                         </p>
-                        <note>NOTE: Delivery first before payment!
-                        </note>
+                        <p class="delivery-note">Delivery first, then payment.</p>
                     </div>
                 </div>
 
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                         <h3 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
                             <i class="fa-solid fa-shirt text-amber-500"></i> Available Pieces
                         </h3>
@@ -83,14 +83,14 @@
 
             <!-- HISTORY VIEW -->
             <div id="history-view" class="hidden space-y-6">
-                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex items-center justify-between">
-                    <div>
-                        <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                            <i class="fa-solid fa-clock-rotate-left text-amber-500"></i> Trade & Order History
+                <div class="history-heading bg-slate-900 p-6 rounded-2xl border border-slate-800 flex items-center justify-between">
+                    <div class="min-w-0">
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-start gap-2">
+                            <i class="fa-solid fa-clock-rotate-left mt-1 shrink-0 text-amber-500"></i> <span>Trade &amp; Order History</span>
                         </h2>
                         <p class="text-xs text-slate-400 mt-1">Review all past transactions and trade logs</p>
                     </div>
-                    <button data-action="home" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold transition">
+                    <button data-action="home" class="history-back shrink-0 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold transition">
                         Back to Store
                     </button>
                 </div>
@@ -102,14 +102,14 @@
 
             <!-- ADMIN VIEW -->
             <div id="admin-view" class="hidden space-y-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                    <div>
-                        <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                <div class="admin-heading flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                    <div class="min-w-0">
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                             <i class="fa-solid fa-gauge text-amber-500"></i> Admin Command Center
                         </h2>
                         <p class="text-xs text-slate-400 mt-1">Manage the Guide Glow Collection catalog and orders</p>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="admin-toolbar flex items-center gap-3">
                         <div class="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 text-xs">
                             Total Orders: <span id="admin-total-orders" class="font-bold text-amber-400">0</span>
                         </div>

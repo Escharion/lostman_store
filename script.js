@@ -665,8 +665,8 @@ function renderHistoryOrders() {
 
     container.innerHTML = orders.map(ord => `
         <div class="p-6 space-y-4">
-            <div class="flex justify-between items-center">
-                <span class="font-bold text-white font-mono">${escapeHTML(ord.id)}</span>
+            <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <span class="break-words font-bold text-white font-mono">${escapeHTML(ord.id)}</span>
                 <span class="text-xs text-slate-500">${new Date(ord.date).toLocaleString()}</span>
             </div>
             <p class="text-xs text-amber-200">Location: ${escapeHTML(ord.location)}</p>

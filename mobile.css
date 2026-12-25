@@ -1,0 +1,269 @@
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    min-height: 44px;
+}
+
+input[type="file"] {
+    min-height: 0;
+}
+
+img {
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    header > div {
+        height: auto;
+        min-height: 64px;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    header [data-action="home"] {
+        min-width: 0;
+        gap: 8px;
+        margin-left: 0;
+    }
+
+    header [data-action="home"].space-x-3 > div:not(:first-child) {
+        margin-left: 0;
+    }
+
+    header [data-action="home"] > div:first-child {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+
+    header [data-action="home"] > div:last-child {
+        min-width: 0;
+    }
+
+    header [data-action="home"] h1 {
+        font-size: 14px;
+        letter-spacing: 0.05em;
+    }
+
+    header [data-action="home"] p {
+        font-size: 10px;
+    }
+
+    header > div > div:last-child {
+        gap: 4px;
+        margin-left: 0;
+    }
+
+    header > div > div:last-child > button {
+        display: inline-flex;
+        width: 36px;
+        height: 40px;
+        min-height: 40px;
+        flex: 0 0 36px;
+        align-items: center;
+        justify-content: center;
+        margin-left: 0;
+        padding: 0;
+    }
+
+    header > div > div.space-x-3 > button:not(:first-child) {
+        margin-left: 0 !important;
+    }
+
+    header .mobile-control-label {
+        display: none;
+    }
+
+    main {
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .store-hero {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .store-hero h2 {
+        max-width: 12ch;
+        font-size: clamp(2rem, 9vw, 2.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+    }
+
+    .store-hero p {
+        max-width: 38ch;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .delivery-note {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 7px 11px;
+        border: 1px solid rgb(245 158 11 / 25%);
+        border-radius: 999px;
+        background: rgb(245 158 11 / 8%);
+        color: #fcd34d;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    #store-view > div:last-child,
+    #history-view,
+    #admin-view {
+        min-width: 0;
+    }
+
+    #store-view h3 {
+        font-size: 17px;
+        line-height: 1.25;
+    }
+
+    #product-count {
+        flex: 0 0 auto;
+        text-align: right;
+    }
+
+    #product-grid {
+        gap: 16px;
+    }
+
+    #product-grid > div {
+        min-width: 0;
+        border-radius: 18px;
+    }
+
+    #product-grid > div > div:first-child {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    #product-grid > div > div:last-child {
+        padding: 16px;
+    }
+
+    .history-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .history-heading h2 {
+        line-height: 1.25;
+        text-wrap: balance;
+    }
+
+    .history-heading p {
+        line-height: 1.5;
+    }
+
+    .history-back {
+        align-self: flex-start;
+    }
+
+    .admin-heading,
+    #admin-view > div:nth-child(2) {
+        padding: 18px;
+    }
+
+    .admin-heading h2 {
+        line-height: 1.25;
+    }
+
+    .admin-heading > div:last-child {
+        flex-wrap: wrap;
+    }
+
+    #add-product-form > div:first-child,
+    #add-product-form > div:nth-child(3) > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #admin-orders-container > div {
+        padding: 18px;
+    }
+
+    #history-orders-container > div {
+        gap: 10px;
+        padding: 18px;
+    }
+
+    #cart-drawer > div {
+        width: 100%;
+        max-width: none;
+    }
+
+    #cart-drawer > div > div:first-child,
+    #cart-drawer > div > div:last-child {
+        padding: 16px;
+    }
+
+    #cart-items {
+        padding: 16px;
+    }
+
+    #cart-items > div {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    #cart-items > div > div:first-child {
+        min-width: 0;
+        flex: 1 1 auto;
+        gap: 10px;
+    }
+
+    #cart-items > div > div:first-child > img {
+        flex: 0 0 40px;
+    }
+
+    #cart-items h5 {
+        overflow-wrap: anywhere;
+        line-height: 1.35;
+    }
+
+    #cart-items > div > div:last-child {
+        flex: 0 0 auto;
+        gap: 6px;
+    }
+
+    #cart-items input[type="number"] {
+        width: 48px;
+        min-height: 40px;
+        padding: 6px;
+    }
+
+    #app-notice {
+        padding-top: 12px;
+    }
+
+    #app-notice p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+    .history-heading {
+        align-items: flex-start;
+        gap: 20px;
+    }
+}

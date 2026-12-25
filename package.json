@@ -6,7 +6,7 @@
     "node": "22.x"
   },
   "scripts": {
-    "build": "tailwindcss -i ./tailwind.input.css -o ./style.css --minify && mkdir -p public && cp index.html script.js style.css public/"
+    "build": "tailwindcss -i ./tailwind.input.css -o ./style.css --minify && mkdir -p public && cp index.html script.js style.css mobile.css public/"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
