@@ -14,6 +14,8 @@ In the Vercel project settings, add these environment variables for every enviro
 
 Redeploy after changing environment variables. Admin login is verified by `/api/admin-auth`, which uses same-origin POST checks and a signed, eight-hour, HttpOnly, SameSite session cookie. The password and signing secret are never included in the storefront JavaScript. WhatsApp contact configuration is served at runtime by `/api/store-config`. `vercel.json` adds baseline browser security headers.
 
+If admin sign-in reports a missing variable, confirm `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` are both added to the same Vercel project and the Production environment, then create a new Production deployment. The API reports a specific message if either variable is missing or too short; the minimum password length is 12 characters and the session secret minimum is 32 bytes.
+
 ## Current storage and production limitations
 
 Products and order history remain in each visitor's browser local storage. They are not shared across visitors or devices, can be cleared by the browser, and are not protected server-side by the admin session. The admin screen is therefore a local convenience UI, not a protected backend management system. Do not store sensitive customer data or treat this implementation as a production order-management backend until a shared database and authenticated server-side product/order endpoints are added.

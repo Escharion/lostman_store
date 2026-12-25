@@ -69,16 +69,26 @@ module.exports = async function adminAuth(req, res) {
         return res.status(403).json({ error: 'Request origin is not allowed.' });
     }
 
-    const adminPassword = process.env.ADMIN_PASSWORD;
-    const sessionSecret = process.env.ADMIN_SESSION_SECRET;
-    if (!adminPassword || Array.from(adminPassword).length < 12
-        || !sessionSecret || Buffer.byteLength(sessionSecret, 'utf8') < 32) {
-        return res.status(503).json({ error: 'Admin authentication is not configured securely.' });
-    }
-
     if (req.method === 'POST' && req.body?.action === 'logout') {
         setSessionCookie(req, res, '', 0);
         return res.status(200).json({ authenticated: false });
+    }
+
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    const sessionSecret = process.env.ADMIN_SESSION_SECRET;
+    const missingVariables = [];
+    if (!adminPassword) missingVariables.push('ADMIN_PASSWORD');
+    if (!sessionSecret) missingVariables.push('ADMIN_SESSION_SECRET');
+    if (missingVariables.length > 0) {
+        return res.status(503).json({
+            error: `Add the following missing Vercel environment variable(s): ${missingVariables.join(', ')}.`
+        });
+    }
+    if (Array.from(adminPassword).length < 12) {
+        return res.status(503).json({ error: 'ADMIN_PASSWORD must be at least 12 characters long.' });
+    }
+    if (Buffer.byteLength(sessionSecret, 'utf8') < 32) {
+        return res.status(503).json({ error: 'ADMIN_SESSION_SECRET must be at least 32 bytes long.' });
     }
 
     if (req.method === 'GET') {

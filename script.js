@@ -17,6 +17,16 @@ function clearAppNotice() {
     if (notice) notice.classList.add('hidden');
 }
 
+async function getApiError(response, fallback) {
+    try {
+        const body = await response.json();
+        if (typeof body.error === 'string') return body.error;
+    } catch (error) {
+        console.error('The API returned an unreadable error response:', error);
+    }
+    return fallback;
+}
+
 function safeImageSource(value) {
     if (typeof value !== 'string' || value.length > MAX_IMAGE_BYTES * 1.5 + 4096) return '';
     if (/^data:image\/(?:jpeg|png|webp|gif);base64,[a-z0-9+/]+=*$/i.test(value)) return value;
@@ -545,7 +555,7 @@ async function handleAdminButtonClick() {
         try {
             const response = await fetch('/api/admin-auth', { cache: 'no-store' });
             if (!response.ok) {
-                throw new Error('Admin authentication is not configured or available.');
+                throw new Error(await getApiError(response, 'The admin API is unavailable. Confirm the Vercel deployment includes the API functions.'));
             }
             const session = await response.json();
             if (session.authenticated) {
@@ -554,7 +564,7 @@ async function handleAdminButtonClick() {
             }
         } catch (error) {
             console.error('Unable to check admin session:', error);
-            alert('Admin sign-in is unavailable. Check the Vercel admin environment settings.');
+            alert(`Admin sign-in is unavailable: ${error.message}`);
             return;
         }
 
@@ -581,7 +591,7 @@ async function dancingcard() {
             return;
         }
         if (!response.ok) {
-            throw new Error('Admin authentication is not configured or available.');
+            throw new Error(await getApiError(response, 'The admin API is unavailable. Confirm the Vercel deployment includes the API functions.'));
         }
         const result = await response.json();
         if (!result.authenticated) {
@@ -591,7 +601,7 @@ async function dancingcard() {
         toggleAdminView();
     } catch (error) {
         console.error('Unable to authenticate admin:', error);
-        alert('Admin sign-in is unavailable. Check the Vercel admin environment settings.');
+        alert(`Admin sign-in is unavailable: ${error.message}`);
     }
 }
 
